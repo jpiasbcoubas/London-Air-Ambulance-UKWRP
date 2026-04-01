@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAA Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="toast" class="toast toast-info" style="display: none;"></div>
+
+    <div id="auth-layer" class="auth-layer">
+        <div class="auth-box">
+            <div class="auth-branding">
+                <h2>PORTAL <span>LOGIN</span></h2>
+            </div>
+            <div class="auth-inner">
+                <div id="login-form">
+                    <input type="text" id="log-u" placeholder="Username">
+                    <input type="password" id="log-p" placeholder="Password">
+                    <label style="font-size:13px; display:flex; align-items:center; gap:8px; margin:10px 0;"><input type="checkbox" id="remember-me"> Remember me</label>
+                    <button class="btn-primary-full" onclick="handleLogin()">SIGN IN</button>
+                    <p style="margin-top:10px; font-size:13px;">No account? <a href="#" style="color:var(--laa-red);" onclick="swapAuth(true)">Register here</a></p>
+                </div>
+                <div id="reg-form" style="display:none;">
+                    <input type="text" id="reg-u" placeholder="Choose Username">
+                    <input type="password" id="reg-p" placeholder="Choose Password">
+                    <select id="reg-role">
+                        <option value="Paramedic">Paramedic</option>
+                        <option value="Doctor">Doctor</option>
+                    </select>
+                    <button class="btn-primary-full" onclick="handleRegister()">REGISTER</button>
+                    <p style="margin-top:10px; font-size:13px;">Already have account? <a href="#" style="color:var(--laa-red);" onclick="swapAuth(false)">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="portal-main" style="display:none;">
+        <nav class="navbar-red">
+            <div class="nav-container">
+                <div class="nav-logo"><strong>LAA //</strong> <span>PORTAL</span></div>
+                <div class="nav-menu">
+                    <button type="button" id="n-home" onclick="navTo('home')" class="active">HOME</button>
+                    <button type="button" id="n-people" onclick="navTo('people')">OUR PEOPLE</button>
+                    <button type="button" id="n-gallery" onclick="navTo('gallery')">GALLERY</button>
+                    <button type="button" id="n-incidents" onclick="navTo('incidents')">INCIDENT REPORTS</button>
+                    <button type="button" id="n-baglogs" onclick="navTo('baglogs')">BAG LOGS</button>
+                    <button type="button" id="n-pncdatabase" onclick="navTo('pncdatabase')">PNC DATABASE</button>
+                    <button type="button" id="n-duty" onclick="navTo('duty')">DUTY OPS</button>
+                    <button type="button" id="n-dispatch" onclick="navTo('dispatch')">ANNOUNCEMENTS</button>
+                    <button type="button" id="n-tickets" onclick="navTo('tickets')">TICKETS</button>
+                    <button type="button" onclick="navTo('admin')" class="btn-nav-outline">ADMIN</button>
+                </div>
+                <div class="nav-user-info">
+                    <span class="topbar-chip" id="topbar-user">GUEST</span>
+                    <span class="topbar-chip" id="topbar-role">VISITOR</span>
+                    <button class="btn-action" style="background: #fff; color: var(--laa-red); border: none;" onclick="handleLogout()">LOGOUT</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="content-wrapper">
+            
+      <div id="page-home" class="portal-page active grid-bg" style="text-align: center;">
+    <div class="division-badge" style="margin-top: 100px;">ROBLOX DIVISION</div>
+    <h1 class="hero-title">LONDON AIR<br>AMBULANCE</h1>
+    <p class="hero-subtitle">Saving lives from the skies, one mission at a time.</p>
+    
+    <div class="hero-buttons">
+        <button class="btn-primary-full hero-btn" onclick="navTo('people')">LEARN MORE</button>
+        <button class="btn-action hero-btn" style="background: white; border: 1px solid #ddd;" onclick="navTo('incidents')">INCIDENT REPORTS</button>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-item">
+            <h3 id="stat-missions">0</h3>
+            <p>MISSIONS FLOWN</p>
+        </div>
+        <div class="stat-item">
+            <h3 id="stat-personnel">0</h3>
+            <p>ACTIVE CREW</p>
+        </div>
+        <div class="stat-item">
+            <h3 id="stat-dispatches">0</h3>
+            <p>PRU UNITS</p>
+        </div>
+    </div>
+</div>   <div id="page-pru" class="portal-page">
+                <h1 class="giant-title">CLINICAL <span>RESOURCES</span></h1>
+                <div class="clinical-grid">
+                    <div class="pru-card">
+                        <h3>PNC Person Search</h3>
+                        <input type="text" id="pnc-search" placeholder="Enter Full Name or ID...">
+                        <button class="btn-submit-red" onclick="searchPNC()">SEARCH DATABASE</button>
+                        <div id="pnc-results" class="search-results" style="margin-top:15px; display:none;"></div>
+                    </div>
+                    <div class="pru-card">
+                        <h3>Drug Search & Dosage</h3>
+                        <input type="text" id="drug-search" placeholder="Search Drug Name...">
+                        <button class="btn-submit-red" onclick="searchDrugs()">CHECK PROTOCOL</button>
+                        <div id="drug-results" class="search-results" style="margin-top:15px; display:none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-dispatch" class="portal-page">
+                <h1 class="giant-title">ANNOUNCEMENTS</h1>
+                <div class="duty-grid">
+                    <div class="pru-card">
+                        <h3>Publish Announcement</h3>
+                        <input type="text" id="announcement-title" placeholder="Title">
+                        <textarea id="announcement-message" placeholder="Message"></textarea>
+                        <button class="btn-submit-red" onclick="submitAnnouncement()">POST ANNOUNCEMENT</button>
+                    </div>
+                    <div class="pru-card">
+                        <h3>Posted Announcements</h3>
+                        <div id="announcement-list"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="page-duty" class="portal-page">
+                <h1 class="giant-title">DUTY <span>STATUS</span></h1>
+                <div class="clinical-grid">
+                    <div class="pru-card">
+                        <h3>Clock In / Out</h3>
+                        <div style="font-size:20px; font-weight:700; margin-bottom:15px; color:var(--laa-red);" id="shift-time">--:-- --</div>
+                        <input type="text" id="shift-callsign" placeholder="Callsign (e.g. HELIMED 1)">
+                        <select id="shift-role">
+                            <option value="CCP">CCP</option>
+                            <option value="Doctor">Doctor</option>
+                        </select>
+                        <button id="shift-toggle-btn" class="btn-submit-red" onclick="toggleShift()">START SHIFT</button>
+                    </div>
+                    <div class="pru-card">
+                        <h3>On-Duty Personnel</h3>
+                        <div id="duty-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-tickets" class="portal-page">
+                <h1 class="giant-title">SUPPORT <span>TICKETS</span></h1>
+                <div class="pru-card">
+                    <h3>New Ticket</h3>
+                    <input type="text" id="t-subject" placeholder="Subject">
+                    <textarea id="t-msg" placeholder="Describe the issue..."></textarea>
+                    <button class="btn-submit-red" onclick="submitTicket()">SUBMIT</button>
+                </div>
+                <div class="pru-card" style="margin-top:20px;">
+                    <h3>My Active Tickets</h3>
+                    <div id="ticket-list"></div>
+                </div>
+            </div>
+
+            <div id="page-chat" class="portal-page">
+                <h1 class="giant-title">TICKET <span id="chat-ticket-id">--</span></h1>
+                <div class="pru-card">
+                    <div id="ticket-chat-messages" style="min-height:400px; max-height:500px; overflow-y:auto; background:#f9f9f9; border-radius:var(--radius); padding:15px; margin-bottom:15px; border-left:4px solid var(--laa-red);"></div>
+                    <div style="display:flex; gap:10px; margin-bottom:10px;">
+                        <textarea id="ticket-reply-msg" placeholder="Type your reply..." style="flex:1; height:60px; padding:10px; border:1px solid #ddd; border-radius:var(--radius); font-family:Inter, sans-serif; font-size:13px;"></textarea>
+                        <button class="btn-submit-red" onclick="sendTicketReply()" style="align-self:flex-end; height:60px;">SEND</button>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <button class="btn-action" onclick="navTo('tickets')" style="flex:1;">BACK TO TICKETS</button>
+                        <button class="btn-action-red" onclick="closeTicket()" style="flex:1;">CLOSE TICKET</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-gallery" class="portal-page">
+                <h1 class="giant-title">MEDIA <span>GALLERY</span></h1>
+                <div class="pru-card">
+                    <h3>Upload Media</h3>
+                    <input type="text" id="gal-url" placeholder="Direct Image URL">
+                    <input type="text" id="gal-cap" placeholder="Caption">
+                    <button class="btn-submit-red" onclick="addGalleryItem()">POST</button>
+                </div>
+                <div id="gallery-grid" class="gallery-grid-container"></div>
+            </div>
+
+            <div id="page-baglogs" class="portal-page">
+                <h1 class="giant-title">BAG <span>LOGS</span></h1>
+                <div class="pru-card">
+                    <h3>Submit Bag Log</h3>
+                    <input type="text" id="bag-title" placeholder="Log Title">
+                    <textarea id="bag-details" placeholder="Details..."></textarea>
+                    <button class="btn-submit-red" onclick="submitBagLog()">SUBMIT LOG</button>
+                </div>
+            </div>
+
+            <div id="page-pncdatabase" class="portal-page">
+                <h1 class="giant-title">PNC <span>DATABASE</span></h1>
+                <div class="pru-card">
+                    <h3>Search Person Records</h3>
+                    <input type="text" id="pnc-search-name" placeholder="Enter Full Name...">
+                    <input type="text" id="pnc-search-code" placeholder="Unique Code...">
+                    <button class="btn-submit-red" onclick="searchPNC()">SEARCH</button>
+                    <div id="pnc-results" class="search-results" style="margin-top:15px; display:none;">
+                        <div id="pnc-list"></div>
+                    </div>
+                </div>
+                <div class="pru-card">
+                    <h3>Submit PNC Record (Admin Only)</h3>
+                    <input type="text" id="pnc-name" placeholder="Full Name">
+                    <textarea id="pnc-medical" placeholder="Medical History..."></textarea>
+                    <input type="text" id="pnc-code" placeholder="Unique Code">
+                    <button class="btn-submit-red" onclick="submitPNCRecord()">SUBMIT RECORD</button>
+                </div>
+            </div>
+
+            <div id="page-about" class="portal-page" style="display:none;"></div>
+            <div id="page-impact" class="portal-page" style="display:none;"></div>
+
+            <div id="page-people" class="portal-page">
+                <h1 class="giant-title">OUR <span>PEOPLE</span></h1>
+                <div class="pru-card">
+                    <h3>Registered Personnel</h3>
+                    <div id="people-list"></div>
+                </div>
+            </div>
+
+            <div id="page-ourpnc" class="portal-page" style="display:none;"></div>
+
+            <div id="page-impact" class="portal-page" style="display:none;"></div>
+
+            <div id="page-incidents" class="portal-page">
+                <h1 class="giant-title">INCIDENT <span>REPORT STATEMENTS</span></h1>
+                <div class="pru-card">
+                    <h3>Recent Incident Reports</h3>
+                    <div id="incidents-list"></div>
+                </div>
+            </div>
+
+            <div id="page-admin" class="portal-page">
+                <h1 class="giant-title">ADMIN <span>PANEL</span></h1>
+                <div class="pru-card">
+                    <h3>Incident Report Submission</h3>
+                    <input type="text" id="incident-title" placeholder="Incident Title">
+                    <textarea id="incident-details" placeholder="Details..."></textarea>
+                    <button class="btn-submit-red" onclick="submitIncidentReport()">SUBMIT REPORT</button>
+                </div>
+                <div class="pru-card">
+                    <h3>Users Database</h3>
+                    <div id="admin-users-list"></div>
+                </div>
+                <div class="pru-card">
+                    <h3>PNC Records Database</h3>
+                    <div style="margin-bottom:12px;">
+                        <input type="text" id="admin-pnc-name" placeholder="Name" style="margin-bottom:8px;" />
+                        <textarea id="admin-pnc-medical" placeholder="Medical History" style="margin-bottom:8px; height:70px;"></textarea>
+                        <input type="text" id="admin-pnc-code" placeholder="Unique Code" style="margin-bottom:8px;" />
+                        <button class="btn-submit-red" onclick="addAdminPncRecord()">ADD PNC RECORD</button>
+                    </div>
+                    <div id="admin-pru-list"></div>
+                </div>
+                <div class="pru-card">
+                    <h3>Incident Reports</h3>
+                    <div id="admin-incidents-list"></div>
+                </div>
+                <div class="pru-card">
+                    <h3>Support Tickets (Chat Management)</h3>
+                    <div id="admin-tickets-list"></div>
+                </div>
+                <div class="pru-card" id="admin-ticket-chat-section" style="display:none;">
+                    <h3>Ticket Chat: <span id="admin-chat-ticket-id">--</span></h3>
+                    <div id="admin-ticket-chat-messages" style="min-height:300px; max-height:400px; overflow-y:auto; background:#f9f9f9; border-radius:var(--radius); padding:15px; margin-bottom:15px; border-left:4px solid var(--laa-red);"></div>
+                    <div style="display:flex; gap:10px;">
+                        <textarea id="admin-ticket-reply-msg" placeholder="Admin reply..." style="flex:1; height:60px; padding:10px; border:1px solid #ddd; border-radius:var(--radius); font-family:Inter, sans-serif; font-size:13px;"></textarea>
+                        <button class="btn-submit-red" onclick="sendAdminTicketReply()" style="align-self:flex-end; height:60px;">SEND</button>
+                    </div>
+                    <button class="btn-action" onclick="closeAdminTicketChat()" style="margin-top:10px; width:100%;">CLOSE CHAT</button>
+                </div>
+                <div class="pru-card">
+                    <h3>Global Logs</h3>
+                    <div id="global-audit-logs" style="font-size:12px; font-family:monospace;"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="admin-modal" class="admin-modal" style="display:none;">
+        <div class="admin-modal-content">
+            <h2>ADMIN <span>AUTH</span></h2>
+            <p style="margin-bottom:20px; font-size:13px;">Restricted Area. Enter Access Key.</p>
+            <input type="password" id="admin-pass" placeholder="••••••••">
+            <div class="modal-buttons">
+                <button class="btn-submit-red" onclick="verifyAdmin()">UNLOCK</button>
+                <button class="btn-action" onclick="closeAdminModal()">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="webhooks.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
